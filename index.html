@@ -1,0 +1,335 @@
+<meta name='dash-one-writer'>
+<meta name='dash-form' content='dashboard'>
+<style>
+.hb{font-family:var(--font-anthropic-sans);color:var(--color-fg)}
+.hb-top{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:var(--cds-gap-md)}
+.hb h1{font-family:var(--font-anthropic-serif);font-weight:400;font-size:var(--cds-font-size-title);margin:0}
+.hb-pick{display:flex;align-items:center;gap:var(--cds-gap-sm);font-size:var(--cds-font-size-caption);color:var(--color-fg-muted)}
+.hb-lede{color:var(--color-fg-muted);margin:var(--cds-gap-sm) 0 var(--cds-gap-lg);max-width:72ch;line-height:1.7}
+.hb-lede b{color:var(--color-fg);font-weight:var(--cds-font-weight-medium);font-variant-numeric:tabular-nums}
+.hb-kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(170px,100%),1fr));gap:var(--cds-gap-md);margin-bottom:var(--cds-gap-lg)}
+.hb-card{background:var(--color-panel);border:1px solid var(--color-border-line);border-radius:var(--cds-radius);padding:var(--cds-pad-lg);min-width:0}
+.hb-k-label{font-size:var(--cds-font-size-caption);color:var(--color-fg-muted)}
+.hb-k-val{font-family:var(--font-anthropic-serif);font-weight:400;font-size:var(--cds-font-size-title);font-variant-numeric:tabular-nums;margin:var(--cds-gap-xs) 0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.hb-k-sub{font-size:var(--cds-font-size-caption);color:var(--color-fg-muted);font-variant-numeric:tabular-nums}
+.hb-bad{color:var(--color-bad)}.hb-good{color:var(--color-ok)}
+.hb-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(340px,100%),1fr));gap:var(--cds-gap-md);margin-bottom:var(--cds-gap-lg)}
+.hb h2{font-size:var(--cds-font-size-heading);font-weight:var(--cds-font-weight-medium);margin:0 0 var(--cds-gap-xs)}
+.hb-cap{font-size:var(--cds-font-size-caption);color:var(--color-fg-muted);margin:0 0 var(--cds-gap-sm)}
+.hb-chart{position:relative;min-height:260px}
+.hb-chart svg{display:block;overflow:visible}
+.hb-axis text,.hb-lab text{fill:var(--cds-text-secondary);font-size:var(--cds-font-size-caption);font-family:var(--font-anthropic-sans)}
+.hb-lab text.hb-v{fill:var(--color-fg);font-variant-numeric:tabular-nums}
+.hb-legend{display:flex;gap:var(--cds-gap-md);font-size:var(--cds-font-size-caption);color:var(--color-fg-muted);margin-bottom:var(--cds-gap-sm)}
+.hb-legend i{display:inline-block;width:10px;height:10px;border-radius:2px;margin-right:4px;vertical-align:-1px}
+.hb-tip{position:absolute;pointer-events:none;background:var(--cds-surface-popover);border:1px solid var(--cds-border);box-shadow:var(--cds-shadow-popover);border-radius:var(--cds-radius);padding:6px 10px;font-size:var(--cds-font-size-caption);white-space:nowrap;z-index:3;font-variant-numeric:tabular-nums;line-height:1.6}
+.hb-tip div:first-child{font-weight:var(--cds-font-weight-medium)}
+.hb-tip span{color:var(--cds-text-secondary)}
+.hb-err,.hb-empty{color:var(--color-fg-muted);font-size:var(--cds-font-size-caption);margin:var(--cds-gap-md) 0}
+.hb-people{min-height:120px}
+.hb-p{margin-bottom:var(--cds-gap-md)}
+.hb-p-row{display:flex;justify-content:space-between;gap:var(--cds-gap-sm);font-variant-numeric:tabular-nums}
+.hb-p-bar{height:8px;border-radius:4px;background:var(--color-border-line);margin-top:4px;overflow:hidden}
+.hb-p-bar div{height:100%;border-radius:4px}
+.hb-p-sub{font-size:var(--cds-font-size-caption);color:var(--color-fg-muted);margin-top:2px;font-variant-numeric:tabular-nums}
+.hb-split{border-top:1px solid var(--color-border-line);padding-top:var(--cds-gap-sm);font-size:var(--cds-font-size-caption);color:var(--color-fg-muted);font-variant-numeric:tabular-nums}
+.hb-split b{color:var(--color-fg);font-weight:var(--cds-font-weight-medium)}
+.hb-tablewrap{overflow-x:auto}
+.hb-table{width:100%;border-collapse:collapse;font-size:var(--cds-font-size-caption);font-variant-numeric:tabular-nums}
+.hb-table th{text-align:left;color:var(--color-fg-muted);font-weight:var(--cds-font-weight-medium);border-bottom:1px solid var(--color-border-line);padding:6px 8px;white-space:nowrap}
+.hb-table td{padding:6px 8px;border-bottom:1px solid var(--color-border-line);white-space:nowrap}
+.hb-table td.hb-d{white-space:normal;min-width:120px}
+.hb-table .hb-r{text-align:right}
+.hb-btn{margin-top:var(--cds-gap-sm);background:none;border:1px solid var(--color-border-line);border-radius:var(--cds-radius);color:var(--color-fg);padding:6px 12px;font:inherit;font-size:var(--cds-font-size-caption);cursor:pointer}
+.hb-notes{font-size:var(--cds-font-size-caption);color:var(--color-fg-muted);line-height:1.7}
+.hb-notes summary{cursor:pointer;color:var(--color-fg)}
+</style>
+<div class='hb'>
+<div class='hb-top' id='top'>
+<h1>우리집 가계부 정리</h1>
+<label class='hb-pick'>볼 달 <select class='dash-select' data-draw='month' aria-label='볼 달 선택' data-source='monthly'></select></label>
+</div>
+<p class='hb-lede' id='summary' data-read lang='ko'><b data-draw='l_month' class='dash-skeleton'>—</b> 수입은 <b data-draw='l_inc' class='dash-skeleton' data-source='cur' data-field='수입' data-row='0'>—</b>, 지출은 <b data-draw='l_exp' class='dash-skeleton' data-source='cur' data-field='지출' data-row='0'>—</b>, 저축률은 <b data-draw='l_rate' class='dash-skeleton' data-source='cur' data-field='저축률' data-row='0'>—</b>입니다. 가장 많이 쓴 곳은 <b data-draw='l_top' class='dash-skeleton' data-source='bycat' data-field='분류' data-row='0'>—</b>(<b data-draw='l_topamt' class='dash-skeleton' data-source='bycat' data-field='금액' data-row='0'>—</b>)이에요.</p>
+<div class='hb-kpis' id='kpis'>
+<div class='hb-card' id='kpi-income'><div class='hb-k-label'>수입</div><div class='hb-k-val'><span data-draw='k_inc' class='dash-skeleton' data-source='cur' data-field='수입' data-row='0' data-fetchpriority='high'>—</span></div><div class='hb-k-sub'>전월 대비 <span data-draw='k_inc_chg' data-source='cur' data-field='수입증감' data-row='0'>—</span></div></div>
+<div class='hb-card' id='kpi-spend'><div class='hb-k-label'>지출 (저축 제외)</div><div class='hb-k-val'><span data-draw='k_exp' class='dash-skeleton' data-source='cur' data-field='지출' data-row='0' data-fetchpriority='high'>—</span></div><div class='hb-k-sub'>전월 대비 <span data-draw='k_exp_chg' data-source='cur' data-field='지출증감' data-row='0'>—</span></div></div>
+<div class='hb-card' id='kpi-save'><div class='hb-k-label'>저축 (청약·적금·연금)</div><div class='hb-k-val'><span data-draw='k_sav' class='dash-skeleton' data-source='cur' data-field='저축' data-row='0'>—</span></div><div class='hb-k-sub'>쓰고 저축하고 남은 돈 <span data-draw='k_left' data-source='cur' data-field='남은돈' data-row='0'>—</span></div></div>
+<div class='hb-card' id='kpi-rate'><div class='hb-k-label'>저축률 (수입 − 지출) ÷ 수입</div><div class='hb-k-val'><span data-draw='k_rate' class='dash-skeleton' data-source='cur' data-field='저축률' data-row='0'>—</span></div><div class='hb-k-sub'>고정비 <span data-draw='k_fix' data-source='cur' data-field='고정비' data-row='0'>—</span> · 변동비 <span data-draw='k_var' data-source='cur' data-field='변동비' data-row='0'>—</span></div></div>
+</div>
+<p class='hb-cap' id='basis' style='margin-top:calc(-1 * var(--cds-gap-md));margin-bottom:var(--cds-gap-lg)'>변동비(생활비·용돈·여행경비·경조/비상금) 기준: <span data-draw='k_basis' data-source='cur'>—</span></p>
+<div class='hb-card' id='trend-card' style='margin-bottom:var(--cds-gap-lg)'>
+<h2>최근 12개월 흐름</h2>
+<p class='hb-cap'>막대를 누르면 그 달로 이동합니다. 옅게 칠한 칸이 지금 보는 달이에요.</p>
+<div class='hb-legend'><span><i class='hb-sw' data-i='0'></i>수입</span><span><i class='hb-sw' data-i='1'></i>지출</span><span><i class='hb-sw' data-i='2'></i>저축</span></div>
+<div class='hb-chart dash-skeleton' id='trend' data-draw='trend' data-source='monthly cur'></div>
+</div>
+<div class='hb-grid'>
+<div class='hb-card' id='cats-card'><h2>어디에 썼나</h2><p class='hb-cap'>지출 분류(구분3 · 구분4) 상위 10개, 저축 제외</p><div class='hb-chart dash-skeleton' id='cats' data-draw='cats' data-source='bycat'></div></div>
+<div class='hb-card' id='people-card'><h2>누가 썼나</h2><p class='hb-cap'>사람별 지출과 저축</p><div class='hb-people dash-skeleton' id='people' data-draw='people' data-source='byperson'></div></div>
+</div>
+<div class='hb-card' id='tx-card'>
+<h2>이 달 지출 내역</h2>
+<p class='hb-cap'>금액이 큰 순서 · 전체 <span data-draw='txcount'>—</span></p>
+<div class='hb-tablewrap'><table class='hb-table' data-source='tx' data-row-key='키'><thead><tr><th data-field='날짜'>날짜</th><th data-field='사람'>사람</th><th data-field='고정변동'>구분</th><th data-field='분류'>분류</th><th data-field='상세'>상세</th><th data-field='금액' class='hb-r'>금액</th></tr></thead><tbody data-draw='txbody'></tbody></table></div>
+<button type='button' class='hb-btn' id='tx-more' hidden>전체 보기</button><button type='button' class='hb-btn' id='tx-less' hidden>상위 20건만 보기</button>
+</div>
+<details class='hb-notes' id='notes' style='margin-top:var(--cds-gap-lg)'><summary>숫자를 어떻게 셌나요</summary><p data-read lang='ko'>구글 시트 「가계부_v1.1」의 제호·가은 지출 시트와 수입 시트를 열 때마다 새로 읽어 연·월별로 더합니다. 지출 시트에서 구분3이 「저축」인 줄(청약, 적금, 개인연금)은 지출이 아니라 저축으로 따로 셉니다. 고정비(대출이자, 보험, 공과금, 구독, 통신비)는 지출 시트의 거래를 더하고, 변동비는 「종합」 시트의 생활비·용돈·여행경비·경조/비상금 칸을 씁니다. 종합 시트에 그 달 금액이 아직 없으면 그 달 변동비 거래를 더하고, 그것도 없으면 가장 최근 달의 종합 금액으로 추정해 빨간 글씨로 표시합니다. 저축률은 (수입 − 지출) ÷ 수입이에요. 금액 칸의 「-」는 0원, 괄호 금액은 마이너스로 읽습니다.</p></details>
+</div>
+<script>
+const hbExp = ({answer, args}) => {
+  const a = answer || {};
+  const v = Array.isArray(a.values) ? a.values : (a.content && Array.isArray(a.content.values) ? a.content.values : null);
+  if (!v) { if (a.range) return {columns: [], rows: []}; throw new Error('구글 시트 응답에서 values를 찾지 못했습니다.'); }
+  const t = (s) => String(s == null ? '' : s).trim();
+  const num = (s) => { s = t(s); if (!s || s === '-') return 0; const neg = s.startsWith('(') || s.startsWith('-'); const n = Number(s.replace(/[^0-9.]/g, '')); return isNaN(n) ? 0 : (neg ? -n : n); };
+  const sheet = t(String((args && args.range) || '').split('!')[0].replaceAll(String.fromCharCode(39), ''));
+  const rows = [];
+  v.forEach((r, i) => { const y = Number(t(r[1])), m = Number(t(r[2])); if (!y || !m) return; rows.push({시트: sheet, 행: i + 8, 사람: t(r[0]), 연월: y + '-' + String(m).padStart(2, '0'), 일: t(r[3]), 고정변동: t(r[4]), 대분류: t(r[5]), 소분류: t(r[6]), 금액: num(r[7]), 상세: t(r[8])}); });
+  return {columns: ['시트', '행', '사람', '연월', '일', '고정변동', '대분류', '소분류', '금액', '상세'], rows};
+};
+const hbInc = ({answer, args}) => {
+  const a = answer || {};
+  const v = Array.isArray(a.values) ? a.values : (a.content && Array.isArray(a.content.values) ? a.content.values : null);
+  if (!v) { if (a.range) return {columns: [], rows: []}; throw new Error('구글 시트 응답에서 values를 찾지 못했습니다.'); }
+  const t = (s) => String(s == null ? '' : s).trim();
+  const num = (s) => { s = t(s); if (!s || s === '-') return 0; const neg = s.startsWith('(') || s.startsWith('-'); const n = Number(s.replace(/[^0-9.]/g, '')); return isNaN(n) ? 0 : (neg ? -n : n); };
+  const sheet = t(String((args && args.range) || '').split('!')[0].replaceAll(String.fromCharCode(39), ''));
+  const rows = [];
+  v.forEach((r, i) => { const y = Number(t(r[0])), m = Number(t(r[1])); if (!y || !m) return; rows.push({시트: sheet, 행: i + 10, 사람: t(r[3]), 연월: y + '-' + String(m).padStart(2, '0'), 일: t(r[2]), 고정변동: t(r[4]), 대분류: t(r[5]), 소분류: t(r[6]), 금액: num(r[7]), 상세: t(r[8])}); });
+  return {columns: ['시트', '행', '사람', '연월', '일', '고정변동', '대분류', '소분류', '금액', '상세'], rows};
+};
+dash.loader('jeho_exp', {description: '시트의 각 줄을 거래 한 건으로 바꾸고, 금액 글자(쉼표, -, 괄호)를 숫자로 읽습니다.', fn: hbExp});
+dash.loader('gaeun_exp', {description: '시트의 각 줄을 거래 한 건으로 바꾸고, 금액 글자(쉼표, -, 괄호)를 숫자로 읽습니다.', fn: hbExp});
+dash.loader('jeho_inc', {description: '시트의 각 줄을 수입 한 건으로 바꾸고, 금액 글자를 숫자로 읽습니다.', fn: hbInc});
+dash.loader('gaeun_inc', {description: '시트의 각 줄을 수입 한 건으로 바꾸고, 금액 글자를 숫자로 읽습니다.', fn: hbInc});
+
+dash.loader('summary', {description: '「종합」 시트 월별 표에서 연·월과 생활비·용돈·여행경비·경조/비상금 칸을 숫자로 읽습니다.', fn: ({answer}) => {
+  const a = answer || {};
+  const v = Array.isArray(a.values) ? a.values : (a.content && Array.isArray(a.content.values) ? a.content.values : null);
+  if (!v) { if (a.range) return {columns: [], rows: []}; throw new Error('구글 시트 응답에서 values를 찾지 못했습니다.'); }
+  const t = (s) => String(s == null ? '' : s).trim();
+  const num = (s) => { s = t(s); if (!s || s === '-') return 0; const neg = s.startsWith('(') || s.startsWith('-'); const n = Number(s.replace(/[^0-9.]/g, '')); return isNaN(n) ? 0 : (neg ? -n : n); };
+  const rows = [];
+  v.forEach((r) => { const y = Number(t(r[0])), m = Number(t(r[1])); if (!y || !m) return; rows.push({연월: y + '-' + String(m).padStart(2, '0'), 생활비: num(r[5]), 용돈: num(r[7]), 여행경비: num(r[8]), 경조비상금: num(r[9])}); });
+  return {columns: ['연월', '생활비', '용돈', '여행경비', '경조비상금'], rows};
+}});
+
+dash.calc('monthly', {inputs: ['jeho_exp', 'gaeun_exp', 'jeho_inc', 'gaeun_inc', 'summary'], title: '월별 수입·지출·저축', description: '고정비는 지출 시트의 고정비 거래를 더합니다. 변동비는 「종합」 시트의 생활비·용돈·여행경비·경조/비상금을 쓰고, 그 달 금액이 없으면 그 달 변동비 거래를, 그것도 없으면 가장 최근 달의 종합 금액으로 추정합니다. 구분3이 저축인 줄은 저축으로 셉니다.', fn: (제호지출, 가은지출, 제호수입, 가은수입, 종합) => {
+  const by = new Map();
+  const get = (ym) => { if (!by.has(ym)) by.set(ym, {연월: ym, 수입: 0, 고정비: 0, 변동거래: 0, 저축: 0}); return by.get(ym); };
+  for (const r of [...제호지출, ...가은지출]) { const o = get(r.연월); if (r.대분류 === '저축') o.저축 += r.금액; else if (r.고정변동 === '변동비') o.변동거래 += r.금액; else o.고정비 += r.금액; }
+  for (const r of [...제호수입, ...가은수입]) get(r.연월).수입 += r.금액;
+  const sm = new Map(종합.map((r) => [r.연월, r]));
+  const keys = ['생활비', '용돈', '여행경비', '경조비상금'];
+  const tot = (r) => (r ? keys.reduce((s, k) => s + Math.max(0, r[k] || 0), 0) : 0);
+  let last = null;
+  return [...by.values()].sort((a, b) => (a.연월 < b.연월 ? -1 : 1)).map((o) => {
+    const s = sm.get(o.연월); let src = null, 기준 = '거래';
+    if (tot(s) > 0) { src = s; last = s; 기준 = '종합'; }
+    else if (o.변동거래 === 0 && last) { src = last; 기준 = '추정'; }
+    const al = {}; keys.forEach((k) => { al[k] = src ? Math.max(0, src[k] || 0) : 0; });
+    const 변동비 = src ? tot(src) : o.변동거래;
+    const 지출 = o.고정비 + 변동비;
+    return {연월: o.연월, 수입: o.수입, 지출, 저축: o.저축, 고정비: o.고정비, 변동비, 변동기준: 기준, 기준월: src ? src.연월 : null, ...al, 남은돈: o.수입 - 지출 - o.저축, 저축률: o.수입 > 0 ? Math.round(((o.수입 - 지출) / o.수입) * 1000) / 10 : null};
+  });
+}});
+
+dash.calc('cur', {inputs: ['monthly'], title: '고른 달 요약', description: '고른 달(처음엔 지출 기록이 있는 가장 최근 달)의 합계와 전월 대비 변화', fn: (월별) => {
+  if (!월별.length) return [];
+  const pick = dash.params().month;
+  const withExp = 월별.filter((r) => r.지출 > 0);
+  let i = 월별.findIndex((r) => r.연월 === pick);
+  if (i < 0) i = 월별.indexOf(withExp.length ? withExp[withExp.length - 1] : 월별[월별.length - 1]);
+  const c = 월별[i], p = 월별[i - 1];
+  return [{...c, 이전월: p ? p.연월 : null, 수입증감: p ? c.수입 - p.수입 : null, 지출증감: p ? c.지출 - p.지출 : null}];
+}});
+
+dash.calc('bycat', {inputs: ['cur', 'jeho_exp', 'gaeun_exp'], title: '고른 달 분류별 지출', description: '구분3 · 구분4 조합별 합계와 그 달 지출 중 비중(%). 저축 제외.', fn: (선택, 제호지출, 가은지출) => {
+  const c = 선택[0]; const ym = c && c.연월; if (!ym) return [];
+  const useAl = c.변동기준 !== '거래';
+  const m = new Map(); let tot = 0;
+  const add = (k, v, n) => { const o = m.get(k) || {분류: k, 금액: 0, 건수: 0}; o.금액 += v; o.건수 += n; m.set(k, o); tot += v; };
+  for (const r of [...제호지출, ...가은지출]) { if (r.연월 !== ym || r.대분류 === '저축' || !r.금액) continue; if (useAl && r.고정변동 === '변동비') continue; add((r.대분류 || '기타') + ' · ' + (r.소분류 || '기타'), r.금액, 1); }
+  if (useAl) [['생활비', '생활비 (종합)'], ['용돈', '용돈 (종합)'], ['여행경비', '여행경비 (종합)'], ['경조비상금', '경조/비상금 (종합)']].forEach((p) => { if (c[p[0]] > 0) add(p[1], c[p[0]], 0); });
+  return [...m.values()].sort((a, b) => b.금액 - a.금액).map((o) => ({...o, 비중: tot ? Math.round((o.금액 / tot) * 1000) / 10 : 0}));
+}});
+
+dash.calc('byperson', {inputs: ['cur', 'jeho_exp', 'gaeun_exp'], title: '고른 달 사람별 지출·저축', description: '구분1(사람)별 지출과 저축 합계, 지출 비중(%)', fn: (선택, 제호지출, 가은지출) => {
+  const c = 선택[0]; const ym = c && c.연월; if (!ym) return [];
+  const useAl = c.변동기준 !== '거래';
+  const m = new Map(); let tot = 0;
+  for (const r of [...제호지출, ...가은지출]) { if (r.연월 !== ym) continue; if (useAl && r.고정변동 === '변동비' && r.대분류 !== '저축') continue; const k = r.사람 || '미지정'; const o = m.get(k) || {사람: k, 지출: 0, 저축: 0}; if (r.대분류 === '저축') o.저축 += r.금액; else { o.지출 += r.금액; tot += r.금액; } m.set(k, o); }
+  if (useAl && c.변동비 > 0) { m.set('공동 (생활비·용돈 등)', {사람: '공동 (생활비·용돈 등)', 지출: c.변동비, 저축: 0}); tot += c.변동비; }
+  return [...m.values()].sort((a, b) => b.지출 - a.지출).map((o) => ({...o, 비중: tot ? Math.round((o.지출 / tot) * 1000) / 10 : 0}));
+}});
+
+dash.calc('tx', {inputs: ['cur', 'jeho_exp', 'gaeun_exp'], title: '고른 달 지출 내역', description: '고른 달의 지출 시트 거래(저축 포함), 금액이 큰 순', fn: (선택, 제호지출, 가은지출) => {
+  const ym = 선택[0] && 선택[0].연월; if (!ym) return [];
+  return [...제호지출, ...가은지출].filter((r) => r.연월 === ym).map((r) => ({키: r.시트 + '-' + r.행, 날짜: Number(ym.slice(5)) + '/' + (r.일 || '?'), 사람: r.사람, 고정변동: r.고정변동, 분류: (r.대분류 || '기타') + ' · ' + (r.소분류 || '기타'), 상세: r.상세, 금액: r.금액})).sort((a, b) => b.금액 - a.금액);
+}});
+</script>
+<script>
+window.hb = {
+  won: (n) => (n < 0 ? '-' : '') + d3.format(',')(Math.abs(Math.round(n))) + '원',
+  signed: (n) => (n > 0 ? '+' : n < 0 ? '-' : '±') + d3.format(',')(Math.abs(Math.round(n))) + '원',
+  ym: (ym) => { const p = ym.split('-'); return p[0] + '년 ' + Number(p[1]) + '월'; },
+  gate: (el, d, msg) => {
+    if (d.status === 'ok') { el.classList.remove('dash-skeleton'); return true; }
+    if (d.status === 'loading') { el.classList.add('dash-skeleton'); return false; }
+    el.classList.remove('dash-skeleton'); el.replaceChildren();
+    if (d.status === 'error' || d.status === 'missing') { const p = document.createElement('p'); p.className = 'hb-err'; p.textContent = msg; el.append(p); }
+    return false;
+  },
+  tip: (tipEl, lines) => { tipEl.replaceChildren(...lines.map((l, i) => { const dv = document.createElement('div'); if (i === 0 || !Array.isArray(l)) dv.textContent = Array.isArray(l) ? l.join(' ') : l; else { const s = document.createElement('span'); s.textContent = l[0] + ' '; dv.append(s, document.createTextNode(l[1])); } return dv; })); },
+};
+document.querySelectorAll('.hb-sw').forEach((s) => { s.style.background = dash.colors[Number(s.dataset.i)]; });
+const hbText = (name, src, field, fmt) => dash.draw(name, (el) => {
+  const d = dash.data(src);
+  if (d.status === 'loading') { el.classList.add('dash-skeleton'); return; }
+  el.classList.remove('dash-skeleton');
+  const r = d.status === 'ok' && d.data[0];
+  el.textContent = r && r[field] != null ? fmt(r[field], r) : '—';
+});
+hbText('l_month', 'cur', '연월', (v) => hb.ym(v));
+hbText('l_inc', 'cur', '수입', hb.won);
+hbText('l_exp', 'cur', '지출', hb.won);
+hbText('l_rate', 'cur', '저축률', (v) => v + '%');
+hbText('l_top', 'bycat', '분류', (v) => v);
+hbText('l_topamt', 'bycat', '금액', hb.won);
+hbText('k_inc', 'cur', '수입', hb.won);
+hbText('k_exp', 'cur', '지출', hb.won);
+hbText('k_sav', 'cur', '저축', hb.won);
+hbText('k_left', 'cur', '남은돈', hb.won);
+hbText('k_rate', 'cur', '저축률', (v) => v + '%');
+hbText('k_fix', 'cur', '고정비', hb.won);
+hbText('k_var', 'cur', '변동비', hb.won);
+const hbChg = (name, field, upIsGood) => dash.draw(name, (el) => {
+  const d = dash.data('cur'); const r = d.status === 'ok' && d.data[0];
+  el.className = '';
+  if (!r || r[field] == null) { el.textContent = '—'; return; }
+  el.textContent = hb.signed(r[field]);
+  if (r[field] !== 0) el.className = (r[field] > 0) === upIsGood ? 'hb-good' : 'hb-bad';
+});
+dash.draw('k_basis', (el) => {
+  const d = dash.data('cur'); const r = d.status === 'ok' && d.data[0];
+  el.className = '';
+  if (!r) { el.textContent = '—'; return; }
+  if (r.변동기준 === '종합') el.textContent = '「종합」 시트에 적힌 ' + hb.ym(r.연월) + ' 금액';
+  else if (r.변동기준 === '추정') { el.textContent = '「종합」 시트에 아직 없어서 ' + hb.ym(r.기준월) + ' 금액으로 추정'; el.className = 'hb-bad'; }
+  else el.textContent = '지출 시트에 적힌 변동비 거래 합계';
+});
+hbChg('k_inc_chg', '수입증감', true);
+hbChg('k_exp_chg', '지출증감', false);
+
+dash.draw('month', (sel) => {
+  const g = dash.data('monthly'), c = dash.data('cur');
+  const rows = g.status === 'ok' ? g.data.filter((r) => r.수입 || r.지출 || r.저축).slice().reverse() : [];
+  sel.replaceChildren(...rows.map((r) => new Option(hb.ym(r.연월), r.연월)));
+  if (c.status === 'ok' && c.data[0]) sel.value = c.data[0].연월;
+  sel.onchange = () => dash.setParams({month: sel.value});
+});
+
+dash.draw('trend', (el) => {
+  const d = dash.data('monthly');
+  if (!hb.gate(el, d, '월별 합계를 불러오지 못했습니다.')) return;
+  const rows = d.data.filter((r) => r.수입 || r.지출 || r.저축).slice(-12);
+  const c = dash.data('cur'); const selYm = c.status === 'ok' && c.data[0] ? c.data[0].연월 : null;
+  el.replaceChildren();
+  if (!rows.length) { const p = document.createElement('p'); p.className = 'hb-empty'; p.textContent = '아직 기록이 없습니다.'; el.append(p); return; }
+  const W = Math.max(280, el.clientWidth), H = 260, m = {t: 12, r: 4, b: 26, l: 40};
+  const svg = d3.select(el).append('svg').attr('width', W).attr('height', H).attr('role', 'img').attr('aria-label', '최근 12개월 수입, 지출, 저축 막대그래프');
+  const keys = ['수입', '지출', '저축'];
+  const max = d3.max(rows, (r) => Math.max(r.수입, r.지출, r.저축)) || 1;
+  const y = d3.scaleLinear().domain([0, max]).nice().range([H - m.b, m.t]);
+  const fmt = (v) => (v === 0 ? '0' : d3.format(',')(Math.round(v / 10000)) + '만');
+  const grid = svg.append('g');
+  const gy = svg.append('g').attr('class', 'hb-axis');
+  gy.call(d3.axisLeft(y).ticks(5).tickFormat(fmt).tickSize(0).tickPadding(6));
+  let lw = 0; gy.selectAll('text').each(function () { lw = Math.max(lw, this.getComputedTextLength()); });
+  m.l = Math.ceil(lw) + 10; gy.attr('transform', 'translate(' + m.l + ',0)'); gy.select('.domain').remove();
+  grid.selectAll('line').data(y.ticks(5)).join('line').attr('x1', m.l).attr('x2', W - m.r).attr('y1', y).attr('y2', y).style('stroke', 'var(--cds-chart-grid)');
+  const x0 = d3.scaleBand().domain(rows.map((r) => r.연월)).range([m.l + 4, W - m.r]).paddingInner(0.22).paddingOuter(0.05);
+  const x1 = d3.scaleBand().domain(keys).range([0, x0.bandwidth()]).padding(0.06);
+  const pad = (x0.step() - x0.bandwidth()) / 2;
+  const g = svg.append('g').selectAll('g').data(rows).join('g').attr('transform', (r) => 'translate(' + x0(r.연월) + ',0)').style('cursor', 'pointer');
+  g.append('rect').attr('x', -pad).attr('width', x0.step()).attr('y', m.t).attr('height', H - m.b - m.t).style('fill', (r) => (r.연월 === selYm ? 'var(--cds-chart-muted)' : 'transparent')).style('opacity', 0.22);
+  g.selectAll('rect.b').data((r) => keys.map((k) => ({k, v: Math.max(0, r[k])}))).join('rect').attr('class', 'b').attr('x', (q) => x1(q.k)).attr('width', x1.bandwidth()).attr('y', (q) => y(q.v)).attr('height', (q) => y(0) - y(q.v)).attr('rx', 1.5).style('fill', (q) => dash.colors[keys.indexOf(q.k)]);
+  const every = x0.step() < 40 ? 2 : 1;
+  svg.append('g').attr('class', 'hb-axis').selectAll('text').data(rows.filter((r, i) => (rows.length - 1 - i) % every === 0)).join('text').attr('x', (r) => x0(r.연월) + x0.bandwidth() / 2).attr('y', H - 6).attr('text-anchor', 'middle').text((r) => { const p = r.연월.split('-'); return p[1] === '01' ? p[0].slice(2) + '.1월' : Number(p[1]) + '월'; });
+  const tip = d3.select(el).append('div').attr('class', 'hb-tip').style('opacity', 0);
+  g.on('mousemove', (ev, r) => {
+    hb.tip(tip.node(), [hb.ym(r.연월), ['수입', hb.won(r.수입)], ['지출', hb.won(r.지출)], ['저축', hb.won(r.저축)], ['저축률', r.저축률 == null ? '—' : r.저축률 + '%']]);
+    const pt = d3.pointer(ev, el); const tw = tip.node().offsetWidth;
+    tip.style('opacity', 1).style('left', Math.max(0, Math.min(pt[0] + 12, W - tw)) + 'px').style('top', Math.max(0, pt[1] - 70) + 'px');
+  }).on('mouseleave', () => tip.style('opacity', 0)).on('click', (ev, r) => dash.setParams({month: r.연월}));
+});
+
+dash.draw('cats', (el) => {
+  const d = dash.data('bycat');
+  if (!hb.gate(el, d, '분류별 지출을 불러오지 못했습니다.')) return;
+  el.replaceChildren();
+  const rows = d.data.slice(0, 10);
+  if (!rows.length) { const p = document.createElement('p'); p.className = 'hb-empty'; p.textContent = '이 달에는 지출 기록이 없습니다.'; el.append(p); return; }
+  const W = Math.max(260, el.clientWidth), bh = 25, H = rows.length * bh;
+  const svg = d3.select(el).append('svg').attr('width', W).attr('height', H).attr('role', 'img').attr('aria-label', '이 달 분류별 지출 상위 ' + rows.length + '개 가로 막대그래프');
+  const g = svg.append('g').attr('class', 'hb-lab');
+  const lab = g.selectAll('text.l').data(rows).join('text').attr('class', 'l').attr('y', (r, i) => i * bh + bh / 2).attr('dy', '0.35em').text((r) => r.분류);
+  const maxL = W * 0.42; let lw = 0;
+  lab.each(function (r) { let s = r.분류; while (this.getComputedTextLength() > maxL && s.length > 3) { s = s.slice(0, -1); this.textContent = s + '…'; } lw = Math.max(lw, this.getComputedTextLength()); });
+  const val = g.selectAll('text.hb-v').data(rows).join('text').attr('class', 'hb-v').attr('y', (r, i) => i * bh + bh / 2).attr('dy', '0.35em').text((r) => hb.won(r.금액));
+  let vw = 0; val.each(function () { vw = Math.max(vw, this.getComputedTextLength()); });
+  const x0 = lw + 8;
+  const x = d3.scaleLinear().domain([0, d3.max(rows, (r) => r.금액) || 1]).range([0, Math.max(10, W - x0 - vw - 8)]);
+  lab.attr('x', lw).attr('text-anchor', 'end');
+  const bars = svg.insert('g', ':first-child').selectAll('rect').data(rows).join('rect').attr('x', x0).attr('y', (r, i) => i * bh + 4).attr('height', bh - 8).attr('width', (r) => Math.max(1, x(Math.max(0, r.금액)))).attr('rx', 2).style('fill', dash.colors[1]);
+  val.attr('x', (r) => x0 + x(Math.max(0, r.금액)) + 6);
+  const tip = d3.select(el).append('div').attr('class', 'hb-tip').style('opacity', 0);
+  bars.on('mousemove', (ev, r) => { hb.tip(tip.node(), [r.분류, ['금액', hb.won(r.금액)], ['비중', r.비중 + '%'], ['출처', r.건수 ? r.건수 + '건 거래' : '종합 시트 금액']]); const pt = d3.pointer(ev, el); const tw = tip.node().offsetWidth; tip.style('opacity', 1).style('left', Math.max(0, Math.min(pt[0] + 12, W - tw)) + 'px').style('top', Math.max(0, pt[1] - 60) + 'px'); }).on('mouseleave', () => tip.style('opacity', 0));
+});
+
+dash.draw('people', (el) => {
+  const d = dash.data('byperson');
+  if (!hb.gate(el, d, '사람별 지출을 불러오지 못했습니다.')) return;
+  el.replaceChildren();
+  if (!d.data.length) { const p = document.createElement('p'); p.className = 'hb-empty'; p.textContent = '이 달에는 지출 기록이 없습니다.'; el.append(p); return; }
+  d.data.forEach((r, i) => {
+    const box = document.createElement('div'); box.className = 'hb-p';
+    const row = document.createElement('div'); row.className = 'hb-p-row';
+    const nm = document.createElement('span'); nm.textContent = r.사람;
+    const am = document.createElement('b'); am.textContent = hb.won(r.지출); am.dataset.source = 'byperson'; am.dataset.field = '지출'; am.dataset.where = '사람=' + encodeURIComponent(r.사람);
+    row.append(nm, am);
+    const bar = document.createElement('div'); bar.className = 'hb-p-bar'; const fill = document.createElement('div'); fill.style.width = Math.max(0, Math.min(100, r.비중)) + '%'; fill.style.background = dash.colors[i % dash.colors.length]; bar.append(fill);
+    const sub = document.createElement('div'); sub.className = 'hb-p-sub';
+    const sh = document.createElement('span'); sh.textContent = r.비중 + '%'; sh.dataset.source = 'byperson'; sh.dataset.field = '비중'; sh.dataset.where = '사람=' + encodeURIComponent(r.사람);
+    const sv = document.createElement('span'); sv.textContent = hb.won(r.저축); sv.dataset.source = 'byperson'; sv.dataset.field = '저축'; sv.dataset.where = '사람=' + encodeURIComponent(r.사람);
+    sub.append('지출 비중 ', sh, ' · 저축 ', sv);
+    box.append(row, bar, sub); el.append(box);
+  });
+});
+
+window.hbAll = false;
+dash.draw('txcount', (el) => { const d = dash.data('tx'); el.textContent = d.status === 'ok' ? d.data.length + '건' : '—'; });
+dash.draw('txbody', (tb) => {
+  const d = dash.data('tx');
+  tb.replaceChildren();
+  const msg = (text) => { const tr = document.createElement('tr'); const td = document.createElement('td'); td.colSpan = 6; td.className = 'hb-err'; td.textContent = text; tr.append(td); tb.append(tr); };
+  if (d.status === 'loading') { msg('불러오는 중…'); return; }
+  if (d.status !== 'ok') { if (d.status === 'error' || d.status === 'missing') msg('지출 내역을 불러오지 못했습니다.'); return; }
+  if (!d.data.length) { msg('이 달에는 지출 기록이 없습니다.'); return; }
+  const rows = window.hbAll ? d.data : d.data.slice(0, 20);
+  for (const r of rows) {
+    const tr = document.createElement('tr'); tr.dataset.key = r.키;
+    const cells = [[r.날짜], [r.사람], [r.고정변동], [r.분류], [r.상세 || '', 'hb-d'], [hb.won(r.금액), 'hb-r']];
+    for (const c of cells) { const td = document.createElement('td'); td.textContent = c[0]; if (c[1]) td.className = c[1]; tr.append(td); }
+    tb.append(tr);
+  }
+});
+const hbBtns = () => {
+  const d = dash.data('tx'); const n = d.status === 'ok' ? d.data.length : 0;
+  document.querySelectorAll('#tx-more').forEach((b) => { b.hidden = window.hbAll || n <= 20; });
+  document.querySelectorAll('#tx-less').forEach((b) => { b.hidden = !window.hbAll || n <= 20; });
+};
+dash.onData(hbBtns);
+document.querySelectorAll('#tx-more').forEach((b) => b.addEventListener('click', () => { window.hbAll = true; hbBtns(); dash.draw('txbody'); }));
+document.querySelectorAll('#tx-less').forEach((b) => b.addEventListener('click', () => { window.hbAll = false; hbBtns(); dash.draw('txbody'); }));
+</script>

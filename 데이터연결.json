@@ -1,0 +1,12 @@
+{
+  "설명": "대시보드가 열릴 때마다 Google Sheets 커넥터로 읽는 범위입니다.",
+  "스프레드시트": "가계부_v1.1",
+  "spreadsheetId": "1uCcuC5OMnNbLvVF5flmt0u_zowjW53Q19IufK9AFZ1o",
+  "datasets": {
+    "jeho_exp": { "제목": "제호 지출 내역", "range": "'제호 지출'!B8:J3000" },
+    "gaeun_exp": { "제목": "가은 지출 내역", "range": "'가은 지출'!B8:J3000" },
+    "jeho_inc": { "제목": "제호 수입 내역", "range": "'제호 수입'!B10:J3000" },
+    "gaeun_inc": { "제목": "가은 수입 내역", "range": "'가은 수입'!B10:J3000" },
+    "summary": { "제목": "종합 시트 월별 생활비·용돈", "range": "'종합'!B24:K200" }
+  }
+}
